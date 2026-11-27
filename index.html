@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JLPT N5 Vocab Master — Bangla &amp; Japanese</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">N5</span>
+        <div>
+          <h1>N5 Vocab Master</h1>
+          <p class="subtitle">Minna no Nihongo (Lesson 1–25) • বাংলা ও জাপানি</p>
+        </div>
+      </div>
+      <button id="themeToggle" class="btn btn-ghost" title="Toggle Dark/Light Mode">🌙</button>
+    </div>
+  </header>
+
+  <nav class="nav-tabs">
+    <div class="container nav-tabs-inner">
+      <button class="tab-btn active" data-tab="study">📖 পাঠ (Study)</button>
+      <button class="tab-btn" data-tab="important">⭐ না পড়লেই নয় (Important)</button>
+      <button class="tab-btn" data-tab="test">📝 পরীক্ষা (Test)</button>
+      <button class="tab-btn" data-tab="progress">📊 অগ্রগতি (Progress)</button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- STUDY TAB -->
+    <section id="tab-study" class="tab-panel active">
+      <div class="controls-card">
+        <div class="control-row">
+          <label class="control-group">
+            <span>Lesson বাছাই করুন</span>
+            <select id="studyLessonSelect"></select>
+          </label>
+          <label class="control-group grow">
+            <span>খুঁজুন (Japanese / Romaji / বাংলা / English)</span>
+            <input type="search" id="studySearch" placeholder="যেমন: watashi, আমি, book, ほん..." />
+          </label>
+        </div>
+        <div class="control-toggles">
+          <label class="toggle-chip">
+            <input type="checkbox" id="hideMeaningToggle" />
+            <span>বাংলা অর্থ লুকান</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="hideJpToggle" />
+            <span>জাপানি লুকান</span>
+          </label>
+          <label class="toggle-chip">
+            <input type="checkbox" id="showRomajiToggle" checked />
+            <span>Romaji দেখান</span>
+          </label>
+          <div class="spacer"></div>
+          <button id="quickTestLessonBtn" class="btn btn-primary btn-sm">এই Lesson এ পরীক্ষা দিন →</button>
+        </div>
+      </div>
+
+      <div id="studyStats" class="stats-bar"></div>
+      <div id="studyList" class="vocab-grid"></div>
+    </section>
+
+    <!-- IMPORTANT VOCAB TAB -->
+    <section id="tab-important" class="tab-panel">
+      <div class="hero-banner">
+        <div>
+          <h2>⭐ প্রতিটা Lesson এর না পড়লেই নয় (Must-Know) ভোকাবুলারি</h2>
+          <p>N5 পরীক্ষার জন্য সবচেয়ে গুরুত্বপূর্ণ শব্দগুলো আলাদা করা আছে। চাইলে ⭐ বাটনে ক্লিক করে নিজেও যেকোনো শব্দ যোগ/বাদ দিতে পারবেন।</p>
+        </div>
+        <button id="startAllImportantExamBtn" class="btn btn-primary">Important শব্দের পরীক্ষা দিন →</button>
+      </div>
+
+      <div class="controls-card">
+        <div class="control-row">
+          <label class="control-group">
+            <span>Lesson ফিল্টার</span>
+            <select id="importantLessonSelect"></select>
+          </label>
+          <div class="control-group grow">
+            <span>দ্রুত অ্যাকশন</span>
+            <div class="btn-row">
+              <button id="examThisImportantLessonBtn" class="btn btn-secondary">এই Lesson-এর Important Exam</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="importantStats" class="stats-bar"></div>
+      <div id="importantList" class="vocab-grid"></div>
+    </section>
+
+    <!-- TEST TAB -->
+    <section id="tab-test" class="tab-panel">
+      <div id="testSetupView" class="test-setup-card">
+        <h2>📝 পরীক্ষা সেটআপ (Lesson-wise বা একসাথে ২-৩টা Lesson)</h2>
+        <p class="muted">একটি বা একাধিক Lesson সিলেক্ট করুন। টাইপিং পরীক্ষায় ১০০% সঠিক বানান লাগবে না — অর্থ মিললেই বা কাছাকাছি বানান হলেই সঠিক ধরা হবে (বাংলা, Banglish, English, Kana বা Romaji সবই চলবে)।</p>
+
+        <div class="setup-section">
+          <div class="setup-header">
+            <h3>১. Lesson সিলেক্ট করুন (একাধিক নিতে পারেন)</h3>
+            <div class="btn-row">
+              <button id="selectAllLessonsBtn" class="btn btn-ghost btn-sm">সব সিলেক্ট</button>
+              <button id="clearLessonsBtn" class="btn btn-ghost btn-sm">সব বাদ দিন</button>
+            </div>
+          </div>
+          <div id="lessonPickerGrid" class="lesson-picker-grid"></div>
+        </div>
+
+        <div class="setup-grid">
+          <div class="setup-section">
+            <h3>২. কোন শব্দগুলো থাকবে?</h3>
+            <div class="radio-group">
+              <label class="radio-card">
+                <input type="radio" name="testScope" value="all" checked />
+                <span>সব ভোকাবুলারি</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="testScope" value="important" />
+                <span>⭐ শুধু Important (না পড়লেই নয়)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setup-section">
+            <h3>৩. পরীক্ষার ধরন (Direction)</h3>
+            <div class="radio-group">
+              <label class="radio-card">
+                <input type="radio" name="testDirection" value="jp-to-bn" checked />
+                <span>জাপানি → বাংলা</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="testDirection" value="bn-to-jp" />
+                <span>বাংলা → জাপানি</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="testDirection" value="mixed" />
+                <span>মিশ্র (Mixed)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setup-section">
+            <h3>৪. উত্তর দেওয়ার মাধ্যম</h3>
+            <div class="radio-group">
+              <label class="radio-card">
+                <input type="radio" name="testMode" value="typing" checked />
+                <span>লিখে পরীক্ষা (Smart Meaning Match)</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="testMode" value="mcq" />
+                <span>MCQ (৪টি অপশন)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setup-section">
+            <h3>৫. কয়টি প্রশ্ন?</h3>
+            <div class="radio-group">
+              <label class="radio-card">
+                <input type="radio" name="testCount" value="10" checked />
+                <span>১০টি</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="testCount" value="20" />
+                <span>২০টি</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="testCount" value="30" />
+                <span>৩০টি</span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="testCount" value="all" />
+                <span>সবগুলো</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="setup-footer">
+          <div id="selectedPoolInfo" class="muted"></div>
+          <button id="startTestBtn" class="btn btn-primary btn-lg">পরীক্ষা শুরু করুন 🚀</button>
+        </div>
+      </div>
+
+      <!-- ACTIVE TEST VIEW -->
+      <div id="testActiveView" class="hidden">
+        <div class="test-topbar">
+          <span id="testProgressText">প্রশ্ন 1 / 10</span>
+          <span id="testScoreLive">সঠিক: 0</span>
+          <button id="quitTestBtn" class="btn btn-ghost btn-sm">বাতিল করুন</button>
+        </div>
+        <div class="progress-bar-wrap">
+          <div id="testProgressBar" class="progress-bar-fill"></div>
+        </div>
+
+        <div class="question-card">
+          <div class="question-meta">
+            <span id="qLessonBadge" class="badge">Lesson 1</span>
+            <span id="qDirBadge" class="badge badge-accent">জাপানি → বাংলা</span>
+            <span id="qImpBadge" class="badge badge-star hidden">⭐ Important</span>
+          </div>
+
+          <div class="question-prompt-wrap">
+            <div id="qPromptText" class="question-prompt"></div>
+            <button id="qAudioBtn" class="btn btn-ghost btn-sm hidden" title="শুনুন">🔊 শুনুন</button>
+          </div>
+          <div id="qSubHint" class="question-hint"></div>
+
+          <!-- Typing Input -->
+          <form id="typingForm" class="typing-area">
+            <input
+              type="text"
+              id="answerInput"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="উত্তর লিখুন (বাংলা / Banglish / English বা Romaji / Kana)..."
+            />
+            <div class="btn-row">
+              <button type="submit" id="submitAnswerBtn" class="btn btn-primary">উত্তর দিন</button>
+              <button type="button" id="skipQuestionBtn" class="btn btn-ghost">পারি না / Skip</button>
+            </div>
+          </form>
+
+          <!-- MCQ Options -->
+          <div id="mcqOptions" class="mcq-grid hidden"></div>
+
+          <!-- Instant Feedback -->
+          <div id="qFeedback" class="feedback-box hidden"></div>
+          <div id="qNextWrap" class="next-wrap hidden">
+            <button id="nextQuestionBtn" class="btn btn-primary">পরবর্তী প্রশ্ন →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TEST RESULT VIEW -->
+      <div id="testResultView" class="hidden">
+        <div class="result-summary-card">
+          <div id="resultEmoji" class="result-emoji">🎉</div>
+          <h2 id="resultHeadline">পরীক্ষা সম্পন্ন!</h2>
+          <div id="resultScoreText" class="result-score"></div>
+          <p id="resultSubtext" class="muted"></p>
+          <div class="btn-row center">
+            <button id="retryWrongBtn" class="btn btn-secondary hidden">ভুল হওয়া শব্দগুলো আবার দিন</button>
+            <button id="newTestBtn" class="btn btn-primary">নতুন পরীক্ষা দিন</button>
+          </div>
+        </div>
+        <div id="resultReviewList" class="review-list"></div>
+      </div>
+    </section>
+
+    <!-- PROGRESS TAB -->
+    <section id="tab-progress" class="tab-panel">
+      <div id="progressSummary" class="progress-cards"></div>
+      <div class="controls-card">
+        <div class="setup-header">
+          <h3>⚠️ দুর্বল শব্দসমূহ (ভুল হওয়া শব্দ)</h3>
+          <div class="btn-row">
+            <button id="practiceWeakBtn" class="btn btn-primary btn-sm hidden">দুর্বল শব্দের পরীক্ষা দিন</button>
+            <button id="resetProgressBtn" class="btn btn-ghost btn-sm">সব ডাটা রিসেট</button>
+          </div>
+        </div>
+        <div id="weakWordsList" class="vocab-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
